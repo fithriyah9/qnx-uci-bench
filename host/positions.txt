@@ -1,0 +1,14 @@
+# qnx-uci-bench fixed bench suite.
+# One FEN per line; '#' starts a comment. The suite is fixed forever so
+# runs on different OSes / dates are directly comparable.
+# Start position and quiet middlegame positions (search-heavy, tactical):
+rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1
+r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4
+rnbqkb1r/pp1p1ppp/2p5/4P3/2B5/8/PPP1NnPP/RNBQK2R w KQkq - 0 6
+r2q1rk1/pp1bppbp/2np1np1/8/3NP3/2N1BP2/PPP3PP/R2QKB1R w KQ - 3 9
+2kr3r/ppp2ppp/2n1b3/2q5/2B1P3/2N2N2/PP3PPP/R2QK2R w KQ - 0 13
+r1bq1rk1/ppp1ppbp/2np1np1/8/3NP3/2N1BP2/PPP3PP/R2QKB1R b KQ - 3 8
+8/2p5/3p4/KP5r/1R3p1k/8/4P1P1/8 w - - 0 1
+r3k2r/Pppp1ppp/1b3nbN/nP6/BBP1P3/q4N2/Pp1P2PP/R2Q1RK1 w kq - 0 1
+rnbq1k1r/pp1Pbppp/2p5/8/2B5/8/PPP1NnPP/RNBQK2R w KQ - 1 8

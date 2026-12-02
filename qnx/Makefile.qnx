@@ -1,0 +1,30 @@
+# qnx-uci-bench - QNX Neutrino 8.0 build (run inside the SDP environment).
+#
+# Prerequisites:
+#   * QNX Software Development Platform (SDP) 8.0 installed and its
+#     environment sourced:   . $QNX_ENV/setenv.sh   (or qnxsdp-env.sh)
+#   * This produces a QNX x86_64 ELF (ELFOSABI / "nto" binary) that runs
+#     on the QNX 8.0 Quick Start Target Image under QEMU (see
+#     scripts/run-qemu.sh) or on real x86_64 QNX hardware.
+#
+# This file is intentionally a plain makefile (not the recursive
+# mk/qnx style) so the exact qcc command lines are visible in one place.
+# A recursive-make variant (common.mk + Makefile with CPU=x86_64) can be
+# generated from the SDP's project templates without source changes.
+
+QCC      ?= qcc
+# gcc_ntox86_64: GCC compiler variant targeting QNX Neutrino x86_64.
+QTARGET  ?= -Vgcc_ntox86_64
+QCFLAGS  ?= -O2 -std=c99 -Wall -Wextra -D_QNX_SOURCE
+SRC       = ../src/engine.c
+BIN       = qub-engine-nto
+
+all: $(BIN)
+
+$(BIN): $(SRC) ../src/timing.h
+	$(QCC) $(QTARGET) $(QCFLAGS) -o $@ $(SRC)
+
+clean:
+	rm -f $(BIN)
+
+.PHONY: all clean
