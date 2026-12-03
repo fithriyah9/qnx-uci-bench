@@ -1,0 +1,118 @@
+
+non UEFI or UEFI+CSM boot
+ACPI table not found (0x4746434d)
+System behaves poorly without PCID support.
+overriding mask for controller 2, vector_base 0
+---> Starting slogger2
+---> Starting PCI Services
+---> Starting fsevmgr
+# ---> Starting devb
+---> Mounting file systems
+Path=0 - Intel 82371SB
+ target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+
+Path=1 - Intel 82371SB
+ target=0 lun=0            CD-ROM(5) - QEMU     QEMU DVD-ROM     Rev: 2.5+
+---> Mounting file systems
+---> Starting Networking
+---> Starting sshd
+Memory fault (core dumped) 
+---> Starting misc
+
+To exit QEMU, type <ctrl>a x
+
+[?7hProcess count:22
+Startup complete
+
+# stty -echo
+QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+# /data/qub-engine-nto
+id name qnx-uci-bench 1.0
+id author FITHRIYAH
+option name RealTime type check default false
+uciok
+readyok
+readyok
+info string realtime: SCHED_OTHER restored
+info depth 6 score cp 0 nodes 100000 time 1608 nps 62157 cycles 2408231805 cps 1497096743
+bestmove b1c3
+info depth 4 score cp 80 nodes 100000 time 1443 nps 69292 cycles 2160554505 cps 1497096743
+bestmove e2a6
+info depth 5 score cp 0 nodes 100000 time 1502 nps 66569 cycles 2248941750 cps 1497096743
+bestmove b1c3
+info depth 5 score cp 30 nodes 100000 time 2989 nps 33454 cycles 4475025225 cps 1497096743
+bestmove c4f7
+info depth 4 score cp 15 nodes 100000 time 2797 nps 35740 cycles 4188854805 cps 1497096743
+bestmove e1f2
+info depth 5 score cp 345 nodes 100000 time 3796 nps 26336 cycles 5684426565 cps 1497096743
+bestmove c4e6
+info depth 5 score cp 130 nodes 100000 time 2116 nps 47240 cycles 3169100655 cps 1497096743
+bestmove c6d4
+info depth 7 score cp 45 nodes 100000 time 1325 nps 75444 cycles 1984365615 cps 1497096743
+bestmove b4f4
+info depth 6 score cp -470 nodes 100000 time 1930 nps 51790 cycles 2890661265 cps 1497096743
+bestmove c4c5
+info depth 5 score cp 595 nodes 100000 time 2344 nps 42655 cycles 3509763555 cps 1497096743
+bestmove d7c8q
+info depth 6 score cp 0 nodes 100000 time 3353 nps 29818 cycles 5020688040 cps 1497096743
+bestmove b1c3
+info depth 5 score cp 65 nodes 100000 time 2655 nps 37652 cycles 3976084950 cps 1497096743
+bestmove e2a6
+info depth 5 score cp 0 nodes 100000 time 3627 nps 27564 cycles 5431173675 cps 1497096743
+bestmove b1c3
+info depth 5 score cp -10 nodes 100000 time 2929 nps 34140 cycles 4385078490 cps 1497096743
+bestmove c4f7
+info depth 4 score cp 10 nodes 100000 time 2156 nps 46367 cycles 3228743175 cps 1497096743
+bestmove d4c6
+info depth 5 score cp 345 nodes 100000 time 2227 nps 44901 cycles 3334179825 cps 1497096743
+bestmove c4e6
+info depth 5 score cp 120 nodes 100000 time 1437 nps 69551 cycles 2152498830 cps 1497096743
+bestmove c6d4
+info depth 8 score cp 45 nodes 100000 time 865 nps 115514 cycles 1296033540 cps 1497096743
+bestmove b4f4
+info depth 6 score cp -535 nodes 100000 time 1227 nps 81474 cycles 1837516770 cps 1497096743
+bestmove c4c5
+info depth 5 score cp 600 nodes 100000 time 1189 nps 84045 cycles 1781296650 cps 1497096743
+bestmove d7c8q
+info string realtime: SCHED_FIFO priority 20 applied
+info depth 6 score cp 20 nodes 100000 time 1050 nps 95213 cycles 1572356295 cps 1497096743
+bestmove b1c3
+info depth 5 score cp 65 nodes 100000 time 1517 nps 65887 cycles 2272197120 cps 1497096743
+bestmove e2a6
+info depth 5 score cp 0 nodes 100000 time 1347 nps 74193 cycles 2017829940 cps 1497096743
+bestmove b1c3
+info depth 5 score cp -10 nodes 100000 time 1669 nps 59890 cycles 2499728700 cps 1497096743
+bestmove c4f7
+info depth 4 score cp 10 nodes 100000 time 2215 nps 45144 cycles 3316243005 cps 1497096743
+bestmove d1d2
+info depth 6 score cp 325 nodes 100000 time 2524 nps 39609 cycles 3779687595 cps 1497096743
+bestmove c4e6
+info depth 5 score cp 120 nodes 100000 time 1659 nps 60276 cycles 2483730270 cps 1497096743
+bestmove c6d4
+info depth 7 score cp 45 nodes 100000 time 983 nps 101708 cycles 1471945905 cps 1497096743
+bestmove b4f4
+info depth 6 score cp -535 nodes 100000 time 1040 nps 96078 cycles 1558199475 cps 1497096743
+bestmove c4c5
+info depth 5 score cp 560 nodes 100000 time 1031 nps 96992 cycles 1543520100 cps 1497096743
+bestmove d7c8q
+info depth 6 score cp 20 nodes 100000 time 1211 nps 82573 cycles 1813063110 cps 1497096743
+bestmove b1c3
+info depth 5 score cp 65 nodes 100000 time 1266 nps 78938 cycles 1896528225 cps 1497096743
+bestmove e2a6
+info depth 5 score cp 0 nodes 100000 time 1547 nps 64639 cycles 2316073395 cps 1497096743
+bestmove b1c3
+info depth 5 score cp -10 nodes 100000 time 1503 nps 66491 cycles 2251579635 cps 1497096743
+bestmove c4f7
+info depth 4 score cp 20 nodes 100000 time 1627 nps 61431 cycles 2437038030 cps 1497096743
+bestmove d1d2
+info depth 6 score cp 325 nodes 100000 time 1974 nps 50650 cycles 2955768645 cps 1497096743
+bestmove c4e6
+info depth 5 score cp 130 nodes 100000 time 1776 nps 56287 cycles 2659748370 cps 1497096743
+bestmove c6d4
+info depth 8 score cp 45 nodes 100000 time 980 nps 102016 cycles 1467504990 cps 1497096743
+bestmove b4f4
+info depth 6 score cp -535 nodes 100000 time 1003 nps 99694 cycles 1501687665 cps 1497096743
+bestmove c4c5
+info depth 5 score cp 595 nodes 100000 time 1064 nps 93973 cycles 1592973285 cps 1497096743
+bestmove d7c8q
+info string realtime: SCHED_OTHER restored
+# 

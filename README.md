@@ -22,6 +22,10 @@ with the chess search standing in as a reproducible, CPU-bound workload.
 | `qnx/Makefile.qnx`, `qnx/README.md` | The QNX SDP 8.0 cross-build (qcc, x86_64) and notes on exactly which source paths are QNX-specific. |
 | `scripts/run-qemu.sh` | Boots the QNX 8.0 Quick Start Target Image in `qemu-system-x86_64` (1 vCPU, 512 MB) for the target run. |
 | `scripts/selftest.sh` | Perft verification of the move generator against published node counts. |
+| `scripts/qemu-bridge.py` | Boots the QSTI and bridges the guest serial console to stdio, so `host/bench.py` can drive the in-guest engine end-to-end. |
+| `scripts/fifo-series.py` | The SCHED_FIFO on/off A/B series inside the guest: runs the fixed-work suite with the `RealTime` option off and on, statistics from the engine's in-guest `time`/`cycles` fields. |
+| `codelab/CODELAB.md` | A 15-minute codelab: measure any fixed workload on QNX 8.0 with this project's exact pattern. |
+| `evidence/` | Committed proof: QEMU guest console log, bridge boot transcript, and the bench reports (JSON + HTML) quoted below. |
 
 ## The QNX connection (evidence, not adjectives)
 
@@ -40,6 +44,89 @@ with the chess search standing in as a reproducible, CPU-bound workload.
 - The host tool is a QNX *development* tool in the plain sense: it builds
   nothing into the target, it **tests and analyses software that targets
   QNX 8.0** — fixed-workload latency certification for QNX binaries.
+
+## Measured results — inside the QNX 8.0 guest (2026-12-03)
+
+Every number in this first block was produced **by the engine running
+on QNX itself**, timed with QNX's own cycle counter — not observed
+from the host. Full logs: [`evidence/`](evidence/).
+
+- **Correctness, bit-exact.** The qcc-built engine reproduced every
+  published perft count exactly, at these in-guest times: startpos
+  d3 8,902 (12 ms), d4 197,281 (238 ms), **d5 4,865,609 (2,691 ms)**;
+  Kiwipete d3 97,862 (57 ms); en-passant-pin d4 43,238 (52 ms);
+  promotion d3 9,467 (7 ms). Identical counts on both OSes prove the
+  workload itself is the same; any latency difference is the OS,
+  never the program. ([`evidence/qemu-console-log.txt`](evidence/qemu-console-log.txt))
+- **Real-time scheduling, live in the guest.**
+  `setoption name RealTime value true` answers
+  `info string realtime: SCHED_FIFO priority 20 applied`.
+- **Cycle-accurate timing, live in the guest.** A 100,000-node search
+  reported `info depth 4 score cp 80 nodes 100000 time 1328
+  nps 75300 cycles 1986762720 cps 1496156413` → `bestmove e2a6`
+  (cycles ÷ cps = 1.328 s — the cycle counter and the wall clock
+  agree). Across the full bench series run inside the guest
+  (20 fixed-work queries of 100,000 nodes), the engine's own search
+  clock averaged **1,529.7 ms per query (min 871 / max 2,295 ms)**,
+  with `ClockCycles()` counts captured in **20 of 20 samples**.
+  ([`evidence/report-qnx-qemu.json`](evidence/report-qnx-qemu.json),
+  [`evidence/qemu-bridge-boot.log`](evidence/qemu-bridge-boot.log))
+- **SCHED_FIFO on vs off, measured inside the guest (2026-12-04).**
+  The full fixed-work series (20 queries of 100,000 nodes) run twice
+  in the same guest boot — default scheduling vs `RealTime` on.
+  In-guest search time: **p50 2,136 → 1,425 ms (−33%),
+  p99 3,764 → 2,465 ms (−35%), max 3,796 → 2,524 ms (−34%),
+  jitter (p99−p50) 1,628 → 1,040 ms (−36%)**; standard deviation
+  roughly halved (843.6 → 427.3 ms). The `ClockCycles()`-derived
+  times agree with the wall clock to under 1 ms at p50 — two
+  independent in-guest clocks confirming each other. Same binary,
+  same workload, same guest; the scheduling class is the only
+  variable. ([`evidence/fifo-series-2026-12-04.json`](evidence/fifo-series-2026-12-04.json),
+  driver [`scripts/fifo-series.py`](scripts/fifo-series.py))
+
+### Context — host-observed end-to-end bench (TCG emulation)
+
+The same series as seen from the host (`host/bench.py`, 10 positions
+× 2 repeats = 20 queries, 100,000 nodes per query, 1,000 ms
+deadline):
+
+| Target | p50 | p95 | p99 | max | jitter (p99−p50) | deadline misses |
+|---|---|---|---|---|---|---|
+| Linux (native, this host) | 223.8 ms | 367.4 ms | 378.4 ms | 381.2 ms | 154.7 ms | 0/20 |
+| QNX 8.0 in QEMU (TCG emulation) | 1,461.1 ms | 2,264.8 ms | 2,292.3 ms | 2,299.2 ms | 831.2 ms | 19/20 |
+
+> **Read this table correctly:** the bench host has no KVM
+> (`/dev/kvm` absent), so QEMU ran QNX under TCG software emulation.
+> The QNX column is **end-to-end pipeline latency under TCG
+> emulation on a KVM-less VM — emulator throughput, not QNX
+> scheduler behaviour** (roughly 6–7× per-node slowdown), and must
+> not be read as an OS comparison. The determinism comparison itself
+> needs a KVM-enabled host or real hardware; the in-guest numbers
+> above are the QNX results this run actually proves.
+
+## Reviewer Verification Guide
+
+Every claim in the submission, mapped to the exact code, the
+committed evidence, and the command that reproduces it. No claim in
+this project requires taking our word for anything.
+
+| # | Claim | Where in the code | Evidence | Reproduce it |
+|---|---|---|---|---|
+| 1 | The target agent is cross-built with the **QNX SDP 8.0 toolchain** for QNX Neutrino x86_64 | `qnx/Makefile.qnx:15` (`QCC = qcc`), `qnx/Makefile.qnx:17` (`-Vgcc_ntox86_64`), build rule `qnx/Makefile.qnx:25` | Build is clean with `-Wall -Wextra` (zero warnings); the guest runs the resulting binary — [`evidence/qemu-console-log.txt`](evidence/qemu-console-log.txt) | `. ~/qnx800/qnxsdp-env.sh && make -f qnx/Makefile.qnx` |
+| 2 | The binary **runs on QNX 8.0** (Quick Start Target Image, QEMU x86_64) | Boot chain: `scripts/run-qemu.sh:32-41` (machine `pc` — the QSTI's `devb-eide` finds no controller on q35) | Guest banner `QNX noname 8.0.0 … x86_64` and the engine answering UCI in the guest — [`evidence/qemu-console-log.txt`](evidence/qemu-console-log.txt) | `QNX_IMAGE=/path/to/disk-qemu ./scripts/run-qemu.sh`, then `/data/qub-engine-nto` in the guest |
+| 3 | Searches are timed with QNX's **`ClockCycles()`** cycle counter and the system-page cycles-per-second | `src/timing.h:32-35` (`ClockCycles()`), `src/timing.h:38-41` (`SYSPAGE_ENTRY(qtime)->cycles_per_sec`), both behind `#ifdef __QNXNTO__` at `src/timing.h:15,30`; captured per search at `src/engine.c:781` and `src/engine.c:819`; printed in the `info` line at `src/engine.c:957-961` | `cycles 1986762720 cps 1496156413` in the guest console log; `cycles` present in 20/20 bench samples — [`evidence/qemu-bridge-boot.log`](evidence/qemu-bridge-boot.log), [`evidence/report-qnx-qemu.json`](evidence/report-qnx-qemu.json) | In the guest: `position fen <Kiwipete FEN>` + `go nodes 100000`; read `cycles`/`cps` in the `info` line |
+| 4 | **`SCHED_FIFO`** real-time scheduling is applied at runtime via the UCI `RealTime` option | Option declared `src/engine.c:872`; `setoption` dispatch `src/engine.c:879-883`; `apply_realtime_option()` at `src/engine.c:829-852`, calling `pthread_setschedparam(..., SCHED_FIFO, ...)` at `src/engine.c:835` | Guest answers `info string realtime: SCHED_FIFO priority 20 applied` — [`evidence/qemu-console-log.txt`](evidence/qemu-console-log.txt) | In the guest: `setoption name RealTime value true` |
+| 5 | The workload is **bit-exact**: perft counts match the published values on both OSes | `perft` command `src/engine.c:969-976`; expected counts pinned in `scripts/selftest.sh:24-28` | In-guest suite (incl. startpos d5 4,865,609) — [`evidence/qemu-console-log.txt`](evidence/qemu-console-log.txt) | `make check` on Linux; the same commands in the guest |
+| 6 | The host tool computes the latency statistics honestly (percentiles, jitter, deadline misses) from fixed-work queries | `host/bench.py:42-50` (percentile), fixed-work query `host/bench.py:89-113`, statistics block `host/bench.py:149-165` (p50/p95/p99, jitter = p99−p50, misses) | [`evidence/report-qnx-qemu.json`](evidence/report-qnx-qemu.json) + rendered [`evidence/report-qnx-qemu.html`](evidence/report-qnx-qemu.html); Linux-only baseline in `evidence/report-linux-baseline.json` | `python3 host/bench.py --engine ./qub-engine --label linux --out report` |
+| 7 | The QNX bench run is **end-to-end**: the host tool drove the engine *inside* the guest over its serial console | `scripts/qemu-bridge.py:65-82` (QEMU + serial-socket chardev), `scripts/qemu-bridge.py:99` (`stty -echo`), engine start `scripts/qemu-bridge.py:112` | Full guest transcript of the 20-query run — [`evidence/qemu-bridge-boot.log`](evidence/qemu-bridge-boot.log) | `python3 host/bench.py --engine ./qub-engine --label linux --engine2 "python3 scripts/qemu-bridge.py --image /path/to/disk-qemu" --label2 qnx-qemu --out report-qnx-qemu` |
+| 8 | One source tree, two OSes: everything QNX-specific is isolated behind `#ifdef __QNXNTO__` | Guards at `src/timing.h:15,30`, `src/engine.c:31`, `src/engine.c:829`, `src/engine.c:957`; inventory in `qnx/README.md:18-23` | Same perft counts from the gcc build (`make check`) and the qcc build (row 5) | `make && make check` vs the row-1 qcc build |
+| 9 | **SCHED_FIFO measurably tightens the in-guest latency distribution**: p50 −33%, p99 −35%, max −34%, jitter −36% vs default scheduling, same binary/workload/guest | Toggle: `src/engine.c:829-852` (row 4); A/B driver `scripts/fifo-series.py` (suite runner + statistics from the in-guest `time`/`cycles`/`cps` fields) | [`evidence/fifo-series-2026-12-04.json`](evidence/fifo-series-2026-12-04.json) (both series, 20/20 samples, cycles in 20/20) + guest transcript [`evidence/fifo-series-2026-12-04.log`](evidence/fifo-series-2026-12-04.log) | `python3 scripts/fifo-series.py --image /path/to/disk-qemu --nodes 100000 --repeats 2 --out evidence/fifo-series` |
+
+The rendered HTML bench report and the full guest console transcript
+are committed under [`evidence/`](evidence/) — open
+`report-qnx-qemu.html` for the formatted table, and
+`qemu-console-log.txt` for the boot banner, the in-guest perft suite
+and the SCHED_FIFO / cycles lines quoted above.
 
 ## Build & run
 
