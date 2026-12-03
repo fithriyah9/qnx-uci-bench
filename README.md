@@ -71,13 +71,19 @@ QNX_IMAGE=/path/to/qnx-qsti.img ./scripts/run-qemu.sh
 # inside the QNX shell: /qub-engine-nto  (UCI over the console)
 ```
 
-Then point the host tool at the QEMU session (any stdio bridge works):
+Then point the host tool at the QEMU session. This repo ships a bridge
+(`scripts/qemu-bridge.py`) that boots the image, starts the engine in
+the guest and relays its stdio:
 
 ```sh
 python3 host/bench.py --engine ./qub-engine --label linux \
-    --engine2 "<your stdio bridge to the QNX guest>" --label2 qnx-qemu \
-    --out report-qnx-vs-linux
+    --engine2 "python3 scripts/qemu-bridge.py --image /path/to/disk-qemu" \
+    --label2 qnx-qemu --out report-qnx-vs-linux
 ```
+
+Verified end-to-end 2026-12-03 — build, in-guest perft suite, the
+SCHED_FIFO option, `ClockCycles()` instrumentation and a full
+two-target bench run are recorded in `evidence/`.
 
 ## Reading the report
 

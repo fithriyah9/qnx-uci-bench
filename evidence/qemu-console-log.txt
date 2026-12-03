@@ -1,0 +1,54 @@
+qnx-uci-bench — QNX 8.0 guest session evidence
+Date: 2026-12-03 (host clock; guest banner dated by SDP build)
+Image: QNX 8.0 QSTI built by mkqnximage (SDP 8.0), engine binary added to
+the data partition via local/snippets/data_files.custom.
+QEMU: qemu-system-x86_64 8.2.2, -machine pc, -cpu max, 1 vCPU, 512 MB,
+IDE raw disk. (The -machine q35 line in scripts/run-qemu.sh does NOT work
+with this image: devb-eide finds no controller on q35 — "xpt_configure:
+No eide interfaces found / Unable to access /dev/hd0". The SDP's own
+runimage uses the default pc machine; that is what was used here.)
+
+--- Boot (serial console, excerpts) ---
+QNX v1.2d Boot Loader:  ..
+---> Starting devb
+Path=0 - Intel 82371SB
+ target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+
+---> Mounting file systems
+---> Starting Networking
+---> Starting sshd
+Startup complete
+QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+
+--- In guest ---
+# uname -a; ls -la /data; printf 'uci\nisready\nquit\n' | /data/qub-engine-nto
+QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+total 86
+drwxr-xr-x   5 root root  4096 2026-12-03 11:07 .
+-rwxr-xr-x   1 root root 28032 2026-12-03 11:05 qub-engine-nto
+id name qnx-uci-bench 1.0
+id author FITHRIYAH
+option name RealTime type check default false
+uciok
+readyok
+
+--- Perft suite in guest (same checks as scripts/selftest.sh, plus d5) ---
+position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+perft 3: 8902 nodes in 12 ms
+perft 4: 197281 nodes in 238 ms
+perft 5: 4865609 nodes in 2691 ms
+position fen r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1
+perft 3: 97862 nodes in 57 ms
+position fen 8/2p5/3p4/KP5r/1R3p1k/8/4P1P1/8 w - - 0 1
+perft 4: 43238 nodes in 52 ms
+position fen r3k2r/Pppp1ppp/1b3nbN/nP6/BBP1P3/q4N2/Pp1P2PP/R2Q1RK1 w kq - 0 1
+perft 3: 9467 nodes in 7 ms
+All counts match the published values and the Linux baseline exactly.
+
+--- QNX-specific paths in guest ---
+printf 'setoption name RealTime value true\nposition fen <Kiwipete>\ngo nodes 100000\nquit\n' | /data/qub-engine-nto
+info string realtime: SCHED_FIFO priority 20 applied
+info depth 4 score cp 80 nodes 100000 time 1328 nps 75300 cycles 1986762720 cps 1496156413
+bestmove e2a6
+(The cycles/cps fields and the SCHED_FIFO message exist only in the
+__QNXNTO__ build: ClockCycles() + system-page CPS in src/timing.h,
+pthread_setschedparam in src/engine.c.)

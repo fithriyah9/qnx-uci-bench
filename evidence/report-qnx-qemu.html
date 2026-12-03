@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>qnx-uci-bench report</title>
+<style>
+body { font-family: system-ui, sans-serif; margin: 2rem; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #999; padding: 0.35rem 0.6rem; text-align: right; }
+th:first-child, td:first-child { text-align: left; }
+</style></head><body>
+<h1>qnx-uci-bench — response-latency determinism report</h1>
+<p>Fixed workload per query: <b>100000 search nodes</b>
+over 10 fixed positions, 2 repeat(s).
+Deadline budget: 1000.0 ms per query.
+Latency = host-measured time from <code>go</code> to <code>bestmove</code>.</p>
+<table>
+<tr><th>Target</th><th>Queries</th><th>p50 ms</th><th>p95 ms</th>
+<th>p99 ms</th><th>max ms</th><th>mean ms</th><th>stdev ms</th>
+<th>jitter (p99−p50) ms</th><th>deadline misses</th></tr>
+<tr><td>linux-vm</td><td>20</td><td>223.762</td><td>367.421</td><td>378.446</td><td>381.202</td><td>236.922</td><td>67.81</td><td>154.684</td><td>0</td></tr><tr><td>qnx-qemu</td><td>20</td><td>1461.114</td><td>2264.798</td><td>2292.336</td><td>2299.22</td><td>1535.969</td><td>404.537</td><td>831.222</td><td>19</td></tr>
+</table>
+<p>Generated 2026-12-03T11:12:48+0000 by host/bench.py.
+Lower spread (p99, max, jitter, misses) = more deterministic scheduling.</p>
+</body></html>

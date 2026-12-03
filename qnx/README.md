@@ -33,8 +33,22 @@ under `qemu-system-x86_64`; see `scripts/run-qemu.sh`. The bench host
 tool talks UCI to the engine over the QEMU serial/stdio channel exactly
 as it does to the Linux binary, so runs are directly comparable.
 
-## Status (honest)
+## Status
 
-The Linux build is built and verified locally (perft + bench — see the
-project prep log). The QNX cross-build and target run require the SDP
-installation; the exact remaining step is recorded in the prep log.
+**Done and verified 2026-12-03** (see `evidence/` in the repo root):
+
+- Cross-build with SDP 8.0 `qcc -Vgcc_ntox86_64` (GCC 12.2.0): clean,
+  no warnings (`-Wall -Wextra`); `qub-engine-nto` is a native QNX
+  x86_64 ELF.
+- The QSTI image was built with the SDP's `mkqnximage` (engine added
+  to the data partition) and booted under QEMU; the engine answered
+  UCI in the guest and reproduced every published perft count exactly
+  (startpos d3 8,902 / d4 197,281 / d5 4,865,609; Kiwipete d3 97,862;
+  ep-pin d4 43,238; promotion d3 9,467) — `evidence/qemu-console-log.txt`.
+- QNX-only paths proven in the guest: `setoption name RealTime value
+  true` → "SCHED_FIFO priority 20 applied", and the `info` line
+  carries `cycles … cps …` from `ClockCycles()`.
+- `host/bench.py` drove both targets end-to-end via
+  `scripts/qemu-bridge.py` — `evidence/report-qnx-qemu.json/html`.
+  Caveat: this host has no KVM, so the QEMU numbers are TCG-emulation
+  bound; see the report notes in the Devpost draft.

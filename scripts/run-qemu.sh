@@ -13,6 +13,11 @@
 # The VM is deliberately tiny (1 vCPU, 512 MB): the bench measures
 # scheduling determinism, not throughput, and small images boot fast.
 #
+# NOTE on -machine: the QSTI's devb-eide driver finds no disk controller
+# on q35 ("xpt_configure: No eide interfaces found"), so this script uses
+# the default pc machine (PIIX3 IDE), exactly like the SDP's own
+# mkqnximage runimage. Verified 2026-12-03 (see evidence/).
+#
 # Usage:
 #   QNX_IMAGE=/path/to/qnx-qsti.img ./scripts/run-qemu.sh
 # Then, in the QNX shell:  /qub-engine-nto   and talk UCI, or let
@@ -25,7 +30,7 @@ MEM="${QEMU_MEM:-512}"
 CPUS="${QEMU_CPUS:-1}"
 
 exec "$QEMU" \
-    -machine q35 \
+    -machine pc \
     -cpu max \
     -smp "$CPUS" \
     -m "$MEM" \

@@ -1,0 +1,75 @@
+
+non UEFI or UEFI+CSM boot
+ACPI table not found (0x4746434d)
+System behaves poorly without PCID support.
+overriding mask for controller 2, vector_base 0
+---> Starting slogger2
+---> Starting PCI Services
+---> Starting fsevmgr
+# ---> Starting devb
+---> Mounting file systems
+Path=0 - Intel 82371SB
+ target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+
+Path=1 - Intel 82371SB
+ target=0 lun=0            CD-ROM(5) - QEMU     QEMU DVD-ROM     Rev: 2.5+
+---> Mounting file systems
+---> Starting Networking
+---> Starting sshd
+Memory fault (core dumped) 
+---> Starting misc
+
+To exit QEMU, type <ctrl>a x
+
+[?7hProcess count:23
+Startup complete
+
+# stty -echo
+QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc#  x86_64
+/data/qub-engine-nto
+id name qnx-uci-bench 1.0
+id author FITHRIYAH
+option name RealTime type check default false
+uciok
+readyok
+readyok
+info depth 6 score cp 0 nodes 100000 time 1585 nps 63082 cycles 2373053235 cps 1497104378
+bestmove b1c3
+info depth 4 score cp 80 nodes 100000 time 1392 nps 71800 cycles 2085091470 cps 1497104378
+bestmove e2a6
+info depth 5 score cp 0 nodes 100000 time 1411 nps 70829 cycles 2113693635 cps 1497104378
+bestmove b1c3
+info depth 5 score cp 30 nodes 100000 time 1564 nps 63919 cycles 2342172765 cps 1497104378
+bestmove c4f7
+info depth 4 score cp 15 nodes 100000 time 2258 nps 44275 cycles 3381372795 cps 1497104378
+bestmove e1f2
+info depth 5 score cp 345 nodes 100000 time 2223 nps 44979 cycles 3328441575 cps 1497104378
+bestmove c4e6
+info depth 5 score cp 130 nodes 100000 time 1429 nps 69935 cycles 2140684950 cps 1497104378
+bestmove c6d4
+info depth 7 score cp 45 nodes 100000 time 1070 nps 93400 cycles 1602883800 cps 1497104378
+bestmove b4f4
+info depth 6 score cp -470 nodes 100000 time 1180 nps 84698 cycles 1767574545 cps 1497104378
+bestmove c4c5
+info depth 5 score cp 595 nodes 100000 time 1215 nps 82296 cycles 1819154265 cps 1497104378
+bestmove d7c8q
+info depth 6 score cp 0 nodes 100000 time 1725 nps 57952 cycles 2583340455 cps 1497104378
+bestmove b1c3
+info depth 5 score cp 65 nodes 100000 time 1402 nps 71284 cycles 2100188610 cps 1497104378
+bestmove e2a6
+info depth 5 score cp 0 nodes 100000 time 1588 nps 62950 cycles 2378241285 cps 1497104378
+bestmove b1c3
+info depth 5 score cp -10 nodes 100000 time 1457 nps 68603 cycles 2182260165 cps 1497104378
+bestmove c4f7
+info depth 4 score cp 10 nodes 100000 time 2121 nps 47147 cycles 3175378635 cps 1497104378
+bestmove d4c6
+info depth 5 score cp 345 nodes 100000 time 2295 nps 43560 cycles 3436812555 cps 1497104378
+bestmove c4e6
+info depth 5 score cp 120 nodes 100000 time 1585 nps 63058 cycles 2374153500 cps 1497104378
+bestmove c6d4
+info depth 8 score cp 45 nodes 100000 time 871 nps 114739 cycles 1304789835 cps 1497104378
+bestmove b4f4
+info depth 6 score cp -535 nodes 100000 time 1106 nps 90338 cycles 1657217700 cps 1497104378
+bestmove c4c5
+info depth 5 score cp 600 nodes 100000 time 1116 nps 89602 cycles 1670837520 cps 1497104378
+bestmove d7c8q
+# 
