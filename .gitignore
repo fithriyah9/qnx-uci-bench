@@ -7,3 +7,6 @@ qnx/qub-engine-nto
 # Bench outputs
 report.json
 report.html
+
+# Python cache
+__pycache__/

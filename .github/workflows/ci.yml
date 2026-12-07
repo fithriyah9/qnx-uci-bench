@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  host-engine:
+    name: Host engine build + perft self-test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build host engine
+        run: make
+
+      - name: Perft self-test (all counts must match)
+        run: ./scripts/selftest.sh ./qub-engine
+
+  # The QNX cross-build (qcc, SDP 8.0) and the in-guest QEMU runs cannot
+  # run on GitHub-hosted runners: the SDP is licensed per named user and
+  # the QSTI guest image contains QNX binaries that are not redistributable.
+  # They are verified locally instead; see evidence/ and the
+  # Verification Guide in README.md.
