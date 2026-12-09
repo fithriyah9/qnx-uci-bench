@@ -1,0 +1,504 @@
+{
+  "tool": "qnx-uci-bench scripts/fifo-series.py",
+  "generated": "2026-12-07T19:13:34+0000",
+  "guest": "QNX 8.0 QSTI under QEMU x86_64 (TCG, no KVM on host)",
+  "image": "/home/hatch/workspace/goals/qnx-global-hackathon/hidden_files/qemu-qsti/output/disk-qemu",
+  "positions": 10,
+  "repeats": 2,
+  "nodes_per_query": 100000,
+  "realtime_off_response": "info string realtime: SCHED_OTHER restored",
+  "realtime_on_response": "info string realtime: SCHED_FIFO priority 20 applied",
+  "series": {
+    "realtime_off": {
+      "queries": 20,
+      "engine_time_ms": {
+        "min": 921,
+        "p50": 1559.5,
+        "p95": 2385.1,
+        "p99": 2569.02,
+        "max": 2615,
+        "mean": 1694.9,
+        "stdev": 444.159,
+        "jitter_p99_minus_p50": 1009.52
+      },
+      "cycles_ms": {
+        "min": 921.579,
+        "p50": 1560.047,
+        "p95": 2385.496,
+        "p99": 2569.401,
+        "max": 2615.377,
+        "mean": 1695.36,
+        "stdev": 444.205,
+        "jitter_p99_minus_p50": 1009.354
+      },
+      "samples": [
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "repeat": 0,
+          "bestmove": "b1c3",
+          "nodes": 100000,
+          "engine_time_ms": 1725,
+          "cycles": 2582439375,
+          "cps": 1496675032,
+          "cycles_ms": 1725.451,
+          "host_latency_ms": 1731.917
+        },
+        {
+          "fen": "r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1",
+          "repeat": 0,
+          "bestmove": "e2a6",
+          "nodes": 100000,
+          "engine_time_ms": 1503,
+          "cycles": 2249793015,
+          "cps": 1496675032,
+          "cycles_ms": 1503.194,
+          "host_latency_ms": 1506.539
+        },
+        {
+          "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+          "repeat": 0,
+          "bestmove": "b1c3",
+          "nodes": 100000,
+          "engine_time_ms": 1681,
+          "cycles": 2516970105,
+          "cps": 1496675032,
+          "cycles_ms": 1681.708,
+          "host_latency_ms": 1686.516
+        },
+        {
+          "fen": "rnbqkb1r/pp1p1ppp/2p5/4P3/2B5/8/PPP1NnPP/RNBQK2R w KQkq - 0 6",
+          "repeat": 0,
+          "bestmove": "c4f7",
+          "nodes": 100000,
+          "engine_time_ms": 1620,
+          "cycles": 2424845535,
+          "cps": 1496675032,
+          "cycles_ms": 1620.155,
+          "host_latency_ms": 1623.74
+        },
+        {
+          "fen": "r2q1rk1/pp1bppbp/2np1np1/8/3NP3/2N1BP2/PPP3PP/R2QKB1R w KQ - 3 9",
+          "repeat": 0,
+          "bestmove": "e1f2",
+          "nodes": 100000,
+          "engine_time_ms": 2354,
+          "cycles": 3523867080,
+          "cps": 1496675032,
+          "cycles_ms": 2354.464,
+          "host_latency_ms": 2361.131
+        },
+        {
+          "fen": "2kr3r/ppp2ppp/2n1b3/2q5/2B1P3/2N2N2/PP3PPP/R2QK2R w KQ - 0 13",
+          "repeat": 0,
+          "bestmove": "c4e6",
+          "nodes": 100000,
+          "engine_time_ms": 2373,
+          "cycles": 3552204465,
+          "cps": 1496675032,
+          "cycles_ms": 2373.397,
+          "host_latency_ms": 2378.547
+        },
+        {
+          "fen": "r1bq1rk1/ppp1ppbp/2np1np1/8/3NP3/2N1BP2/PPP3PP/R2QKB1R b KQ - 3 8",
+          "repeat": 0,
+          "bestmove": "c6d4",
+          "nodes": 100000,
+          "engine_time_ms": 1452,
+          "cycles": 2173615245,
+          "cps": 1496675032,
+          "cycles_ms": 1452.296,
+          "host_latency_ms": 1455.99
+        },
+        {
+          "fen": "8/2p5/3p4/KP5r/1R3p1k/8/4P1P1/8 w - - 0 1",
+          "repeat": 0,
+          "bestmove": "b4f4",
+          "nodes": 100000,
+          "engine_time_ms": 1189,
+          "cycles": 1779775410,
+          "cps": 1496675032,
+          "cycles_ms": 1189.153,
+          "host_latency_ms": 1193.807
+        },
+        {
+          "fen": "r3k2r/Pppp1ppp/1b3nbN/nP6/BBP1P3/q4N2/Pp1P2PP/R2Q1RK1 w kq - 0 1",
+          "repeat": 0,
+          "bestmove": "c4c5",
+          "nodes": 100000,
+          "engine_time_ms": 1198,
+          "cycles": 1794170880,
+          "cps": 1496675032,
+          "cycles_ms": 1198.771,
+          "host_latency_ms": 1202.953
+        },
+        {
+          "fen": "rnbq1k1r/pp1Pbppp/2p5/8/2B5/8/PPP1NnPP/RNBQK2R w KQ - 1 8",
+          "repeat": 0,
+          "bestmove": "d7c8q",
+          "nodes": 100000,
+          "engine_time_ms": 1550,
+          "cycles": 2320857000,
+          "cps": 1496675032,
+          "cycles_ms": 1550.675,
+          "host_latency_ms": 1554.383
+        },
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "repeat": 1,
+          "bestmove": "b1c3",
+          "nodes": 100000,
+          "engine_time_ms": 2364,
+          "cycles": 3539434095,
+          "cps": 1496675032,
+          "cycles_ms": 2364.865,
+          "host_latency_ms": 2378.628
+        },
+        {
+          "fen": "r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1",
+          "repeat": 1,
+          "bestmove": "e2a6",
+          "nodes": 100000,
+          "engine_time_ms": 1569,
+          "cycles": 2348910255,
+          "cps": 1496675032,
+          "cycles_ms": 1569.419,
+          "host_latency_ms": 1585.705
+        },
+        {
+          "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+          "repeat": 1,
+          "bestmove": "b1c3",
+          "nodes": 100000,
+          "engine_time_ms": 1532,
+          "cycles": 2293150665,
+          "cps": 1496675032,
+          "cycles_ms": 1532.163,
+          "host_latency_ms": 1544.905
+        },
+        {
+          "fen": "rnbqkb1r/pp1p1ppp/2p5/4P3/2B5/8/PPP1NnPP/RNBQK2R w KQkq - 0 6",
+          "repeat": 1,
+          "bestmove": "c4f7",
+          "nodes": 100000,
+          "engine_time_ms": 1649,
+          "cycles": 2468412510,
+          "cps": 1496675032,
+          "cycles_ms": 1649.264,
+          "host_latency_ms": 1659.822
+        },
+        {
+          "fen": "r2q1rk1/pp1bppbp/2np1np1/8/3NP3/2N1BP2/PPP3PP/R2QKB1R w KQ - 3 9",
+          "repeat": 1,
+          "bestmove": "d4c6",
+          "nodes": 100000,
+          "engine_time_ms": 2615,
+          "cycles": 3914370180,
+          "cps": 1496675032,
+          "cycles_ms": 2615.377,
+          "host_latency_ms": 2623.081
+        },
+        {
+          "fen": "2kr3r/ppp2ppp/2n1b3/2q5/2B1P3/2N2N2/PP3PPP/R2QK2R w KQ - 0 13",
+          "repeat": 1,
+          "bestmove": "c4e6",
+          "nodes": 100000,
+          "engine_time_ms": 2240,
+          "cycles": 3353847480,
+          "cps": 1496675032,
+          "cycles_ms": 2240.866,
+          "host_latency_ms": 2243.123
+        },
+        {
+          "fen": "r1bq1rk1/ppp1ppbp/2np1np1/8/3NP3/2N1BP2/PPP3PP/R2QKB1R b KQ - 3 8",
+          "repeat": 1,
+          "bestmove": "c6d4",
+          "nodes": 100000,
+          "engine_time_ms": 1472,
+          "cycles": 2203801935,
+          "cps": 1496675032,
+          "cycles_ms": 1472.465,
+          "host_latency_ms": 1475.881
+        },
+        {
+          "fen": "8/2p5/3p4/KP5r/1R3p1k/8/4P1P1/8 w - - 0 1",
+          "repeat": 1,
+          "bestmove": "b4f4",
+          "nodes": 100000,
+          "engine_time_ms": 921,
+          "cycles": 1379303730,
+          "cps": 1496675032,
+          "cycles_ms": 921.579,
+          "host_latency_ms": 925.569
+        },
+        {
+          "fen": "r3k2r/Pppp1ppp/1b3nbN/nP6/BBP1P3/q4N2/Pp1P2PP/R2Q1RK1 w kq - 0 1",
+          "repeat": 1,
+          "bestmove": "c4c5",
+          "nodes": 100000,
+          "engine_time_ms": 1356,
+          "cycles": 2030262750,
+          "cps": 1496675032,
+          "cycles_ms": 1356.515,
+          "host_latency_ms": 1361.804
+        },
+        {
+          "fen": "rnbq1k1r/pp1Pbppp/2p5/8/2B5/8/PPP1NnPP/RNBQK2R w KQ - 1 8",
+          "repeat": 1,
+          "bestmove": "d7c8q",
+          "nodes": 100000,
+          "engine_time_ms": 1535,
+          "cycles": 2298017430,
+          "cps": 1496675032,
+          "cycles_ms": 1535.415,
+          "host_latency_ms": 1539.245
+        }
+      ]
+    },
+    "realtime_on": {
+      "queries": 20,
+      "engine_time_ms": {
+        "min": 904,
+        "p50": 1356.0,
+        "p95": 2137.85,
+        "p99": 2302.77,
+        "max": 2344,
+        "mean": 1464.3,
+        "stdev": 394.583,
+        "jitter_p99_minus_p50": 946.77
+      },
+      "cycles_ms": {
+        "min": 904.811,
+        "p50": 1356.591,
+        "p95": 2138.01,
+        "p99": 2303.533,
+        "max": 2344.914,
+        "mean": 1464.828,
+        "stdev": 394.544,
+        "jitter_p99_minus_p50": 946.942
+      },
+      "samples": [
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "repeat": 0,
+          "bestmove": "b1c3",
+          "nodes": 100000,
+          "engine_time_ms": 1158,
+          "cycles": 1734158850,
+          "cps": 1496675032,
+          "cycles_ms": 1158.674,
+          "host_latency_ms": 1162.568
+        },
+        {
+          "fen": "r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1",
+          "repeat": 0,
+          "bestmove": "e2a6",
+          "nodes": 100000,
+          "engine_time_ms": 1327,
+          "cycles": 1986672000,
+          "cps": 1496675032,
+          "cycles_ms": 1327.39,
+          "host_latency_ms": 1330.9
+        },
+        {
+          "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+          "repeat": 0,
+          "bestmove": "b1c3",
+          "nodes": 100000,
+          "engine_time_ms": 1312,
+          "cycles": 1964304330,
+          "cps": 1496675032,
+          "cycles_ms": 1312.445,
+          "host_latency_ms": 1316.311
+        },
+        {
+          "fen": "rnbqkb1r/pp1p1ppp/2p5/4P3/2B5/8/PPP1NnPP/RNBQK2R w KQkq - 0 6",
+          "repeat": 0,
+          "bestmove": "c4f7",
+          "nodes": 100000,
+          "engine_time_ms": 1603,
+          "cycles": 2399701995,
+          "cps": 1496675032,
+          "cycles_ms": 1603.355,
+          "host_latency_ms": 1607.113
+        },
+        {
+          "fen": "r2q1rk1/pp1bppbp/2np1np1/8/3NP3/2N1BP2/PPP3PP/R2QKB1R w KQ - 3 9",
+          "repeat": 0,
+          "bestmove": "d1d2",
+          "nodes": 100000,
+          "engine_time_ms": 2124,
+          "cycles": 3179936490,
+          "cps": 1496675032,
+          "cycles_ms": 2124.667,
+          "host_latency_ms": 2127.998
+        },
+        {
+          "fen": "2kr3r/ppp2ppp/2n1b3/2q5/2B1P3/2N2N2/PP3PPP/R2QK2R w KQ - 0 13",
+          "repeat": 0,
+          "bestmove": "c4e6",
+          "nodes": 100000,
+          "engine_time_ms": 2344,
+          "cycles": 3509574540,
+          "cps": 1496675032,
+          "cycles_ms": 2344.914,
+          "host_latency_ms": 2349.685
+        },
+        {
+          "fen": "r1bq1rk1/ppp1ppbp/2np1np1/8/3NP3/2N1BP2/PPP3PP/R2QKB1R b KQ - 3 8",
+          "repeat": 0,
+          "bestmove": "c6d4",
+          "nodes": 100000,
+          "engine_time_ms": 1801,
+          "cycles": 2696258250,
+          "cps": 1496675032,
+          "cycles_ms": 1801.499,
+          "host_latency_ms": 1805.444
+        },
+        {
+          "fen": "8/2p5/3p4/KP5r/1R3p1k/8/4P1P1/8 w - - 0 1",
+          "repeat": 0,
+          "bestmove": "b4f4",
+          "nodes": 100000,
+          "engine_time_ms": 1076,
+          "cycles": 1610648220,
+          "cps": 1496675032,
+          "cycles_ms": 1076.151,
+          "host_latency_ms": 1080.345
+        },
+        {
+          "fen": "r3k2r/Pppp1ppp/1b3nbN/nP6/BBP1P3/q4N2/Pp1P2PP/R2Q1RK1 w kq - 0 1",
+          "repeat": 0,
+          "bestmove": "c4c5",
+          "nodes": 100000,
+          "engine_time_ms": 1092,
+          "cycles": 1634761200,
+          "cps": 1496675032,
+          "cycles_ms": 1092.262,
+          "host_latency_ms": 1096.228
+        },
+        {
+          "fen": "rnbq1k1r/pp1Pbppp/2p5/8/2B5/8/PPP1NnPP/RNBQK2R w KQ - 1 8",
+          "repeat": 0,
+          "bestmove": "d7c8q",
+          "nodes": 100000,
+          "engine_time_ms": 1251,
+          "cycles": 1872827940,
+          "cps": 1496675032,
+          "cycles_ms": 1251.326,
+          "host_latency_ms": 1254.614
+        },
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "repeat": 1,
+          "bestmove": "b1c3",
+          "nodes": 100000,
+          "engine_time_ms": 1309,
+          "cycles": 1960614315,
+          "cps": 1496675032,
+          "cycles_ms": 1309.98,
+          "host_latency_ms": 1314.493
+        },
+        {
+          "fen": "r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1",
+          "repeat": 1,
+          "bestmove": "e2a6",
+          "nodes": 100000,
+          "engine_time_ms": 1389,
+          "cycles": 2080152495,
+          "cps": 1496675032,
+          "cycles_ms": 1389.849,
+          "host_latency_ms": 1397.143
+        },
+        {
+          "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+          "repeat": 1,
+          "bestmove": "b1c3",
+          "nodes": 100000,
+          "engine_time_ms": 1535,
+          "cycles": 2298076470,
+          "cps": 1496675032,
+          "cycles_ms": 1535.455,
+          "host_latency_ms": 1542.041
+        },
+        {
+          "fen": "rnbqkb1r/pp1p1ppp/2p5/4P3/2B5/8/PPP1NnPP/RNBQK2R w KQkq - 0 6",
+          "repeat": 1,
+          "bestmove": "c4f7",
+          "nodes": 100000,
+          "engine_time_ms": 1385,
+          "cycles": 2074080960,
+          "cps": 1496675032,
+          "cycles_ms": 1385.792,
+          "host_latency_ms": 1388.592
+        },
+        {
+          "fen": "r2q1rk1/pp1bppbp/2np1np1/8/3NP3/2N1BP2/PPP3PP/R2QKB1R w KQ - 3 9",
+          "repeat": 1,
+          "bestmove": "d1d2",
+          "nodes": 100000,
+          "engine_time_ms": 1832,
+          "cycles": 2742232980,
+          "cps": 1496675032,
+          "cycles_ms": 1832.217,
+          "host_latency_ms": 1835.014
+        },
+        {
+          "fen": "2kr3r/ppp2ppp/2n1b3/2q5/2B1P3/2N2N2/PP3PPP/R2QK2R w KQ - 0 13",
+          "repeat": 1,
+          "bestmove": "c4e6",
+          "nodes": 100000,
+          "engine_time_ms": 2127,
+          "cycles": 3183607815,
+          "cps": 1496675032,
+          "cycles_ms": 2127.12,
+          "host_latency_ms": 2129.841
+        },
+        {
+          "fen": "r1bq1rk1/ppp1ppbp/2np1np1/8/3NP3/2N1BP2/PPP3PP/R2QKB1R b KQ - 3 8",
+          "repeat": 1,
+          "bestmove": "c6d4",
+          "nodes": 100000,
+          "engine_time_ms": 1568,
+          "cycles": 2346921465,
+          "cps": 1496675032,
+          "cycles_ms": 1568.09,
+          "host_latency_ms": 1571.561
+        },
+        {
+          "fen": "8/2p5/3p4/KP5r/1R3p1k/8/4P1P1/8 w - - 0 1",
+          "repeat": 1,
+          "bestmove": "b4f4",
+          "nodes": 100000,
+          "engine_time_ms": 905,
+          "cycles": 1355988945,
+          "cps": 1496675032,
+          "cycles_ms": 906.001,
+          "host_latency_ms": 909.166
+        },
+        {
+          "fen": "r3k2r/Pppp1ppp/1b3nbN/nP6/BBP1P3/q4N2/Pp1P2PP/R2Q1RK1 w kq - 0 1",
+          "repeat": 1,
+          "bestmove": "c4c5",
+          "nodes": 100000,
+          "engine_time_ms": 904,
+          "cycles": 1354208235,
+          "cps": 1496675032,
+          "cycles_ms": 904.811,
+          "host_latency_ms": 907.634
+        },
+        {
+          "fen": "rnbq1k1r/pp1Pbppp/2p5/8/2B5/8/PPP1NnPP/RNBQK2R w KQ - 1 8",
+          "repeat": 1,
+          "bestmove": "d7c8q",
+          "nodes": 100000,
+          "engine_time_ms": 1244,
+          "cycles": 1862698965,
+          "cps": 1496675032,
+          "cycles_ms": 1244.558,
+          "host_latency_ms": 1247.327
+        }
+      ]
+    }
+  },
+  "notes": "Statistics are computed from the engine's in-guest info-line time (CLOCK_MONOTONIC) and cycles/cps (ClockCycles() + system page). Host latency is kept per sample as context only: under TCG emulation it measures the emulator, not QNX scheduling."
+}
