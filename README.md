@@ -24,6 +24,7 @@ with the chess search standing in as a reproducible, CPU-bound workload.
 | `scripts/selftest.sh` | Perft verification of the move generator against published node counts. |
 | `scripts/qemu-bridge.py` | Boots the QSTI and bridges the guest serial console to stdio, so `host/bench.py` can drive the in-guest engine end-to-end. |
 | `scripts/fifo-series.py` | The SCHED_FIFO on/off A/B series inside the guest: runs the fixed-work suite with the `RealTime` option off and on, statistics from the engine's in-guest `time`/`cycles` fields. |
+| `scripts/verify_evidence.py` | One-command audit of the published numbers: recomputes every statistic and delta of all six A/B series from the raw per-query samples in `evidence/` and checks them against the published table (PASS/FAIL, exit code). |
 | `codelab/CODELAB.md` | A 15-minute codelab: measure any fixed workload on QNX 8.0 with this project's exact pattern. |
 | `evidence/` | Committed proof: QEMU guest console log, bridge boot transcript, and the bench reports (JSON + HTML) quoted below. |
 
@@ -84,6 +85,22 @@ from the host. Full logs: [`evidence/`](evidence/).
   variable. ([`evidence/fifo-series-2026-12-04.json`](evidence/fifo-series-2026-12-04.json),
   driver [`scripts/fifo-series.py`](scripts/fifo-series.py))
 
+- **Repeatability — six A/B series, 240 queries (2026-12-08/09).** The
+  series above was re-run five more times, fresh, with the identical
+  binary (BuildID `fd52ad3a…`), the identical QSTI image and the
+  identical procedure. **SCHED_FIFO beat default scheduling on all four
+  metrics (p50, p99, max, jitter) in all 6 runs — 24 of 24 run×metric
+  pairs, no exception.** The magnitude varies with the TCG baseline
+  (fresh p50 deltas −12.4% … −26.6%, median −13.0%; p99 median −18.3%;
+  jitter median −27.3%), and the SCHED_FIFO series itself is far
+  steadier across runs (p50 1,286.5–1,425 ms) than its baseline
+  (1,472–2,136 ms): the effect is on the tail, not just the median.
+  Full table and per-run analysis:
+  [`evidence/repeatability-2026-12-09.md`](evidence/repeatability-2026-12-09.md).
+  **Verify it yourself in one command** — every published number is
+  recomputed from the committed raw per-query samples:
+  `python3 scripts/verify_evidence.py` (exit 0 = all reproduce).
+
 ### Context — host-observed end-to-end bench (TCG emulation)
 
 The same series as seen from the host (`host/bench.py`, 10 positions
@@ -121,6 +138,7 @@ this project requires taking our word for anything.
 | 7 | The QNX bench run is **end-to-end**: the host tool drove the engine *inside* the guest over its serial console | `scripts/qemu-bridge.py:65-82` (QEMU + serial-socket chardev), `scripts/qemu-bridge.py:99` (`stty -echo`), engine start `scripts/qemu-bridge.py:112` | Full guest transcript of the 20-query run — [`evidence/qemu-bridge-boot.log`](evidence/qemu-bridge-boot.log) | `python3 host/bench.py --engine ./qub-engine --label linux --engine2 "python3 scripts/qemu-bridge.py --image /path/to/disk-qemu" --label2 qnx-qemu --out report-qnx-qemu` |
 | 8 | One source tree, two OSes: everything QNX-specific is isolated behind `#ifdef __QNXNTO__` | Guards at `src/timing.h:15,30`, `src/engine.c:31`, `src/engine.c:829`, `src/engine.c:957`; inventory in `qnx/README.md:18-23` | Same perft counts from the gcc build (`make check`) and the qcc build (row 5) | `make && make check` vs the row-1 qcc build |
 | 9 | **SCHED_FIFO measurably tightens the in-guest latency distribution**: p50 −33%, p99 −35%, max −34%, jitter −36% vs default scheduling, same binary/workload/guest | Toggle: `src/engine.c:829-852` (row 4); A/B driver `scripts/fifo-series.py` (suite runner + statistics from the in-guest `time`/`cycles`/`cps` fields) | [`evidence/fifo-series-2026-12-04.json`](evidence/fifo-series-2026-12-04.json) (both series, 20/20 samples, cycles in 20/20) + guest transcript [`evidence/fifo-series-2026-12-04.log`](evidence/fifo-series-2026-12-04.log) | `python3 scripts/fifo-series.py --image /path/to/disk-qemu --nodes 100000 --repeats 2 --out evidence/fifo-series` |
+| 10 | **The effect repeats**: 6 A/B series (submitted + 5 fresh), 240 queries — SCHED_FIFO better on p50/p99/max/jitter in **every** run; fresh medians p50 −13.0%, p99 −18.3%, jitter −27.3% | A/B driver `scripts/fifo-series.py`; verifier `scripts/verify_evidence.py` (recomputes all statistics from the raw `samples` arrays with the `host/bench.py` percentile definition) | [`evidence/repeatability-2026-12-09.md`](evidence/repeatability-2026-12-09.md) + the six `evidence/fifo-series-*.json` files (raw per-query samples) | `python3 scripts/verify_evidence.py` — prints PASS/FAIL per check, exit 0 when every published number reproduces |
 
 The rendered HTML bench report and the full guest console transcript
 are committed under [`evidence/`](evidence/) — open
