@@ -12,6 +12,20 @@ milliseconds, what a real-time OS buys a deadline-driven control loop —
 the same loop shape found in automotive, robotics and medical devices,
 with the chess search standing in as a reproducible, CPU-bound workload.
 
+## Demo video
+
+**[qnx-uci-bench — deterministic UCI chess-engine latency on QNX 8.0](https://www.youtube.com/watch?v=Xd9kCXme3-U)** (under 3 minutes)
+
+| Time | What you see |
+|---|---|
+| 0:00 | The problem: deterministic latency for a fixed workload on QNX 8.0 |
+| 0:10 | Clean qcc build with the QNX SDP 8.0 toolchain (zero warnings) |
+| 0:25 | QEMU boots the QNX 8.0 guest (QSTI image) |
+| 0:45 | UCI session live in the guest; perft 5 = 4,865,609 nodes, bit-exact |
+| 1:10 | QNX instrumentation: "SCHED_FIFO priority 20 applied", cycles/cps fields |
+| 1:35 | Headline result: SCHED_FIFO on vs off series — p50 −33%, jitter −36%, stdev halved; HTML bench report (repeatability across six series: see Measured results below) |
+| 2:05 | Public repo + the 15-minute codelab |
+
 ## What is in this repository
 
 | Path | What it is |
