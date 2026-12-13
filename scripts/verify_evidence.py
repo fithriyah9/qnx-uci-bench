@@ -77,7 +77,13 @@ def block(vals):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--evidence-dir", default="evidence")
+    # Default resolves relative to this script's repo, not the caller's
+    # cwd, so the verifier also works when invoked from outside the repo
+    # (e.g. `python3 /path/to/scripts/verify_evidence.py` from `/`).
+    default_evidence = os.path.join(
+        os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+        "evidence")
+    ap.add_argument("--evidence-dir", default=default_evidence)
     args = ap.parse_args()
 
     failures = []
