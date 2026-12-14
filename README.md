@@ -167,7 +167,7 @@ and the SCHED_FIFO / cycles lines quoted above.
 ```sh
 make                 # gcc -> ./qub-engine
 make check           # perft self-test vs published node counts
-printf 'uci\nposition startpos\ngo depth 10\nquit\n' | ./qub-engine
+printf 'uci\nposition startpos\ngo depth 7\nquit\n' | ./qub-engine
 ```
 
 ### Host bench (Linux vs Linux self-check)
