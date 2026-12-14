@@ -20,8 +20,9 @@
 #
 # Usage:
 #   QNX_IMAGE=/path/to/qnx-qsti.img ./scripts/run-qemu.sh
-# Then, in the QNX shell:  /qub-engine-nto   and talk UCI, or let
-# host/bench.py spawn this script with --stdio (see bench.py --target-cmd).
+# Then, in the QNX shell:  /data/qub-engine-nto   and talk UCI, or let
+# scripts/qemu-bridge.py boot the image and relay the guest console to
+# host/bench.py (see the two-target example in README.md).
 set -eu
 
 QNX_IMAGE="${QNX_IMAGE:?Set QNX_IMAGE to the QNX 8.0 QSTI disk image path}"

@@ -144,7 +144,7 @@ this project requires taking our word for anything.
 | # | Claim | Where in the code | Evidence | Reproduce it |
 |---|---|---|---|---|
 | 1 | The target agent is cross-built with the **QNX SDP 8.0 toolchain** for QNX Neutrino x86_64 | `qnx/Makefile.qnx:15` (`QCC = qcc`), `qnx/Makefile.qnx:17` (`-Vgcc_ntox86_64`), build rule `qnx/Makefile.qnx:25` | Build is clean with `-Wall -Wextra` (zero warnings); the guest runs the resulting binary — [`evidence/qemu-console-log.txt`](evidence/qemu-console-log.txt) | `. ~/qnx800/qnxsdp-env.sh && make -f qnx/Makefile.qnx` |
-| 2 | The binary **runs on QNX 8.0** (Quick Start Target Image, QEMU x86_64) | Boot chain: `scripts/run-qemu.sh:32-41` (machine `pc` — the QSTI's `devb-eide` finds no controller on q35) | Guest banner `QNX noname 8.0.0 … x86_64` and the engine answering UCI in the guest — [`evidence/qemu-console-log.txt`](evidence/qemu-console-log.txt) | `QNX_IMAGE=/path/to/disk-qemu ./scripts/run-qemu.sh`, then `/data/qub-engine-nto` in the guest |
+| 2 | The binary **runs on QNX 8.0** (Quick Start Target Image, QEMU x86_64) | Boot chain: `scripts/run-qemu.sh:33-41` (machine `pc` — the QSTI's `devb-eide` finds no controller on q35) | Guest banner `QNX noname 8.0.0 … x86_64` and the engine answering UCI in the guest — [`evidence/qemu-console-log.txt`](evidence/qemu-console-log.txt) | `QNX_IMAGE=/path/to/disk-qemu ./scripts/run-qemu.sh`, then `/data/qub-engine-nto` in the guest |
 | 3 | Searches are timed with QNX's **`ClockCycles()`** cycle counter and the system-page cycles-per-second | `src/timing.h:32-35` (`ClockCycles()`), `src/timing.h:38-41` (`SYSPAGE_ENTRY(qtime)->cycles_per_sec`), both behind `#ifdef __QNXNTO__` at `src/timing.h:15,30`; captured per search at `src/engine.c:781` and `src/engine.c:819`; printed in the `info` line at `src/engine.c:957-961` | `cycles 1986762720 cps 1496156413` in the guest console log; `cycles` present in 20/20 bench samples — [`evidence/qemu-bridge-boot.log`](evidence/qemu-bridge-boot.log), [`evidence/report-qnx-qemu.json`](evidence/report-qnx-qemu.json) | In the guest: `position fen <Kiwipete FEN>` + `go nodes 100000`; read `cycles`/`cps` in the `info` line |
 | 4 | **`SCHED_FIFO`** real-time scheduling is applied at runtime via the UCI `RealTime` option | Option declared `src/engine.c:872`; `setoption` dispatch `src/engine.c:879-883`; `apply_realtime_option()` at `src/engine.c:829-852`, calling `pthread_setschedparam(..., SCHED_FIFO, ...)` at `src/engine.c:835` | Guest answers `info string realtime: SCHED_FIFO priority 20 applied` — [`evidence/qemu-console-log.txt`](evidence/qemu-console-log.txt) | In the guest: `setoption name RealTime value true` |
 | 5 | The workload is **bit-exact**: perft counts match the published values on both OSes | `perft` command `src/engine.c:969-976`; expected counts pinned in `scripts/selftest.sh:24-28` | In-guest suite (incl. startpos d5 4,865,609) — [`evidence/qemu-console-log.txt`](evidence/qemu-console-log.txt) | `make check` on Linux; the same commands in the guest |
@@ -174,7 +174,7 @@ printf 'uci\nposition startpos\ngo depth 7\nquit\n' | ./qub-engine
 
 ```sh
 python3 host/bench.py --engine ./qub-engine --label linux \
-    --nodes 200000 --repeats 3 --deadline-ms 100 --out report
+    --nodes 50000 --repeats 3 --deadline-ms 250 --out report
 # -> report.json + report.html
 ```
 
@@ -186,8 +186,10 @@ Everywhere / myQNX) installed on the host:
 ```sh
 . ~/qnx800/qnxsdp-env.sh            # source the SDP environment
 make -f qnx/Makefile.qnx            # qcc -> qnx/qub-engine-nto
-QNX_IMAGE=/path/to/qnx-qsti.img ./scripts/run-qemu.sh
-# inside the QNX shell: /qub-engine-nto  (UCI over the console)
+# add qnx/qub-engine-nto to the QSTI image's data partition
+# (mkqnximage local/snippets/data_files.custom, as in codelab/CODELAB.md)
+QNX_IMAGE=/path/to/disk-qemu ./scripts/run-qemu.sh
+# inside the QNX shell: /data/qub-engine-nto  (UCI over the console)
 ```
 
 Then point the host tool at the QEMU session. This repo ships a bridge
