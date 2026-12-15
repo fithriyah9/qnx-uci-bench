@@ -174,7 +174,7 @@ printf 'uci\nposition startpos\ngo depth 7\nquit\n' | ./qub-engine
 
 ```sh
 python3 host/bench.py --engine ./qub-engine --label linux \
-    --nodes 50000 --repeats 3 --deadline-ms 250 --out report
+    --nodes 50000 --repeats 3 --deadline-ms 400 --out report
 # -> report.json + report.html
 ```
 
